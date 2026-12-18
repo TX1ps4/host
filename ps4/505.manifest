@@ -1,11 +1,12 @@
 CACHE MANIFEST 
+# Updated for TX_1 Royal Gold v3
 
 CACHE: 
 ../style.css
 ../waves.svg
 goldhen_2.4b18.14.bin
 index.html
-505\exploit.js
+505/exploit.js
 
 NETWORK: 
-* 
+*

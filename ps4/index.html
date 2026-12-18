@@ -1,10 +1,34 @@
 <!DOCTYPE html>
 <html>
 <head>
-<title>PS4 [5.05] 7.00 - 14.02 FW GoldHEN Host by TX_1</title>
+<title>TX_1 | PS4 GoldHEN Host [5.05 / 7.00 - 14.02]</title>
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
+
+<div class="header-container">
+    <h1 class="brand-title">TX_1</h1>
+    <p class="brand-subtitle">PS4 Automated GoldHEN Host</p>
+    <hr>
+</div>
+
+<div class="main-card">
+    <div class="info-bar">
+        <div class="badge">Firmware: <span id="fw-display">Detecting...</span></div>
+        <div class="badge">Payload: <span>GoldHEN v2.4b18.14</span></div>
+        <div class="badge">Cache: <span id="cache-display">Checking...</span></div>
+    </div>
+
+    <div class="status-box">
+        <div class="spinner" id="loader-spinner"></div>
+        <h2 id="msgs">Loading GoldHEN v2.4b18.14... Please Wait</h2>
+    </div>
+</div>
+
+<div class="footer">
+    POWERED BY <strong>TX_1</strong> &bull; AUTO-EXPLOIT ENGINE
+</div>
+
 <script>
 var uaFull = navigator.userAgent;
 var match = uaFull.match(/PlayStation 4[ /]([\d.]+)/i);
@@ -12,14 +36,18 @@ var isPS4 = match !== null;
 var fwVersion = isPS4 ? match[1] : "Unknown";
 var fwNum = parseFloat(fwVersion);
 
+document.getElementById("fw-display").textContent = isPS4 ? fwVersion : "Non-PS4";
+var cacheStatus = (window.applicationCache && window.applicationCache.status != 0) ? "Offline Ready" : "Not Cached";
+document.getElementById("cache-display").textContent = cacheStatus;
+
 function onScriptError() {
-    msgs.innerHTML = "Content not Found! - Clear Browser Data and Re-Install Cache ...";
+    document.getElementById("loader-spinner").style.display = "none";
+    document.getElementById("msgs").innerHTML = "Content not Found! - Clear Browser Data & Re-Cache";
 }
 
 if (!isPS4) {
-    document.addEventListener("DOMContentLoaded", () => {
-        msgs.innerHTML = "Only for PS4 with Firmware 5.05 and 7.00 to 14.02";
-    });
+    document.getElementById("loader-spinner").style.display = "none";
+    document.getElementById("msgs").innerHTML = "Only for PS4 with Firmware 5.05 and 7.00 to 14.02";
 } else {
     if (window.applicationCache.status == '0') {
         if (fwNum == 5.05 || fwNum == 5.07) {
@@ -29,9 +57,8 @@ if (!isPS4) {
         } else if (fwNum >= 9.00 && fwNum <= 14.02) {
             window.location.replace("cachewobkot.html");
         } else {
-            document.addEventListener("DOMContentLoaded", () => {
-                msgs.innerHTML = 'Unsupported Firmware: <span style="color: red;">' + fwVersion + '</span>';
-            });
+            document.getElementById("loader-spinner").style.display = "none";
+            document.getElementById("msgs").innerHTML = 'Unsupported Firmware: <span style="color: #ff3b5c;">' + fwVersion + '</span>';
         }
     } else {
         if (fwNum == 5.05 || fwNum == 5.07) {
@@ -55,12 +82,6 @@ if (!isPS4) {
         }
     }
 }
-</script>
-<h1>PS4 [5.05] 7.00 - 14.02 FW GoldHEN Host by TX_1</h1>
-<hr>
-<br>
-<h1 id=msgs style="font-size: 30px;margin-top: 77px;margin-bottom: 455px;">Loading GoldHEN v2.4b18.14... Please Wait</h1>
-<script>
 </script>
 </body>
 </html>
