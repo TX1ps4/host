@@ -30,6 +30,22 @@
 </div>
 
 <script>
+// مراقب ذكي يخفي الدائرة بمجرد انتهاء مرحلة التحميل مهما كانت صيغة الرسالة
+var msgElement = document.getElementById("msgs");
+var spinnerElement = document.getElementById("loader-spinner");
+var initialText = msgElement.innerText.trim();
+
+var observer = new MutationObserver(function() {
+    var currentText = msgElement.innerText.trim();
+    var lowerText = currentText.toLowerCase();
+    
+    // إذا تغير النص عن النص الابتدائي، ولم يعد يحتوي على كلمة تدل على استمرار التحميل
+    if (currentText !== "" && currentText !== initialText && !lowerText.includes("loading") && !lowerText.includes("waiting") && !lowerText.includes("exploiting")) {
+        spinnerElement.style.display = "none";
+    }
+});
+observer.observe(msgElement, { childList: true, subtree: true, characterData: true });
+
 var uaFull = navigator.userAgent;
 var match = uaFull.match(/PlayStation 4[ /]([\d.]+)/i);
 var isPS4 = match !== null;
@@ -41,13 +57,13 @@ var cacheStatus = (window.applicationCache && window.applicationCache.status != 
 document.getElementById("cache-display").textContent = cacheStatus;
 
 function onScriptError() {
-    document.getElementById("loader-spinner").style.display = "none";
-    document.getElementById("msgs").innerHTML = "Content not Found! - Clear Browser Data & Re-Cache";
+    spinnerElement.style.display = "none";
+    msgElement.innerHTML = "Content not Found! - Clear Browser Data & Re-Cache";
 }
 
 if (!isPS4) {
-    document.getElementById("loader-spinner").style.display = "none";
-    document.getElementById("msgs").innerHTML = "Only for PS4 with Firmware 5.05 and 7.00 to 14.02";
+    spinnerElement.style.display = "none";
+    msgElement.innerHTML = "Only for PS4 with Firmware 5.05 and 7.00 to 14.02";
 } else {
     if (window.applicationCache.status == '0') {
         if (fwNum == 5.05 || fwNum == 5.07) {
@@ -57,8 +73,8 @@ if (!isPS4) {
         } else if (fwNum >= 9.00 && fwNum <= 14.02) {
             window.location.replace("cachewobkot.html");
         } else {
-            document.getElementById("loader-spinner").style.display = "none";
-            document.getElementById("msgs").innerHTML = 'Unsupported Firmware: <span style="color: #ff3b5c;">' + fwVersion + '</span>';
+            spinnerElement.style.display = "none";
+            msgElement.innerHTML = 'Unsupported Firmware: <span style="color: #ff3b5c;">' + fwVersion + '</span>';
         }
     } else {
         if (fwNum == 5.05 || fwNum == 5.07) {
