@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>TX_1 | PS4 GoldHEN Host [9.00 - 14.02]</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<div class="header-container">
+    <h1 class="brand-title">TX_1</h1>
+    <p class="brand-subtitle">PS4 Automated GoldHEN Host</p>
+    <hr>
+</div>
+
+<div class="main-card">
+    <div class="info-bar">
+        <div class="badge">Firmware: <span id="fw-display">Detecting...</span></div>
+        <div class="badge">Payload: <span>GoldHEN v2.4b18.14</span></div>
+        <div class="badge">Cache: <span id="cache-display">Checking...</span></div>
+    </div>
+
+    <div class="status-box">
+        <div class="spinner" id="loader-spinner"></div>
+        <h2 id="msgs">Loading GoldHEN v2.4b18.14... Please Wait</h2>
+    </div>
+</div>
+
+<div class="footer">
+    POWERED BY <strong>TX_1</strong> &bull; AUTO-EXPLOIT ENGINE
+</div>
+
+<script>
+// Smart observer to hide the loading spinner once the loading phase finishes
+var msgElement = document.getElementById("msgs");
+var spinnerElement = document.getElementById("loader-spinner");
+var initialText = msgElement.innerText.trim();
+
+var observer = new MutationObserver(function() {
+    var currentText = msgElement.innerText.trim();
+    var lowerText = currentText.toLowerCase();
+    
+    // If the text changes from initial and no longer contains loading indicators
+    if (currentText !== "" && currentText !== initialText && !lowerText.includes("loading") && !lowerText.includes("waiting") && !lowerText.includes("exploiting")) {
+        spinnerElement.style.display = "none";
+    }
+});
+observer.observe(msgElement, { childList: true, subtree: true, characterData: true });
+
+var uaFull = navigator.userAgent;
+var match = uaFull.match(/PlayStation 4[ /]([\d.]+)/i);
+var isPS4 = match !== null;
+var fwVersion = isPS4 ? match[1] : "Unknown";
+var fwNum = parseFloat(fwVersion);
+
+document.getElementById("fw-display").textContent = isPS4 ? fwVersion : "Non-PS4";
+var cacheStatus = (window.applicationCache && window.applicationCache.status != 0) ? "Offline Ready" : "Not Cached";
+document.getElementById("cache-display").textContent = cacheStatus;
+
+function onScriptError() {
+    spinnerElement.style.display = "none";
+    msgElement.innerHTML = "Content not Found! - Clear Browser Data & Re-Cache";
+}
+
+if (!isPS4) {
+    spinnerElement.style.display = "none";
+    msgElement.innerHTML = "Only for PS4 with Firmware 9.00 to 14.02";
+} else {
+    if (window.applicationCache.status == '0') {
+        if (fwNum >= 9.00 && fwNum <= 14.02) {
+            window.location.replace("cachewobkot.html");
+        } else {
+            spinnerElement.style.display = "none";
+            msgElement.innerHTML = 'Unsupported Firmware: <span style="color: #ff3b5c;">' + fwVersion + '</span>';
+        }
+    } else {
+        if (fwNum >= 9.00 && fwNum <= 14.02) {
+            var script = document.createElement('script');
+            script.src = "wobkot/main.js";
+            script.onerror = onScriptError;
+            document.head.appendChild(script);
+        } else {
+            spinnerElement.style.display = "none";
+            msgElement.innerHTML = 'Unsupported Firmware: <span style="color: #ff3b5c;">' + fwVersion + '</span>';
+        }
+    }
+}
+</script>
+</body>
+</html>
